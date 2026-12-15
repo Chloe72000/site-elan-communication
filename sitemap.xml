@@ -29,6 +29,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://chloefortune.com/identite-visuelle.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://chloefortune.com/print.html</loc>
     <priority>0.8</priority>
   </url>
@@ -54,6 +58,14 @@
   </url>
   <url>
     <loc>https://chloefortune.com/realisations-artim.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chloefortune.com/realisations-toutateam.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chloefortune.com/realisations-ptitspaniers.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
