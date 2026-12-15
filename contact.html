@@ -1648,6 +1648,32 @@
 .menu-print a:hover, .mobile-menu-panel .menu-print a:hover { background: #A51266; color: #fff; }
 .mobile-menu-panel .menu-groupe a { padding: 0.55rem 0.85rem; }
 </style>
+<style>
+  .formulaire { display: grid; gap: 1.25rem; }
+  .formulaire[hidden], .champ[hidden], .champ-duo[hidden], .champ-erreur[hidden], .form-retour[hidden] { display: none; }
+  .champ-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  .champ { min-width: 0; }
+  .champ label { display: block; margin-bottom: 0.45rem; font-weight: 600; font-size: 0.98rem; color: #4A0A2F; }
+  .champ label i { font-style: normal; color: #C2187A; }
+  .champ input, .champ select, .champ textarea { width: 100%; min-height: 52px; padding: 0.8rem 1rem; border: 2px solid transparent; border-radius: 14px; background-color: var(--rose-pale); color: #4A0A2F; font: 400 1rem/1.4 'Poppins', sans-serif; transition: border-color 0.2s; }
+  .champ select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 3rem; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1247' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 18px; }
+  .champ select option { background: #fff; color: #4A0A2F; }
+  .champ textarea { resize: vertical; min-height: 120px; }
+  .champ ::placeholder { color: #8A5672; opacity: 1; }
+  .champ input:hover, .champ select:hover, .champ textarea:hover { border-color: #E3A9C8; }
+  .champ input:focus, .champ select:focus, .champ textarea:focus { outline: 0; border-color: var(--bordeaux); }
+  .champ [aria-invalid="true"] { border-color: #C2187A; }
+  .champ-erreur { margin-top: 0.4rem; font-size: 0.9rem; font-weight: 500; color: #A50F62; }
+  .piege { position: absolute; left: -9999px; }
+  .form-bouton { display: inline-flex; justify-content: center; align-items: center; width: 100%; min-height: 56px; padding: 0.9rem 1.6rem; border: 0; border-radius: 999px; background: var(--bordeaux); color: #fff; font: 600 1.05rem 'Poppins', sans-serif; text-decoration: none; cursor: pointer; transition: background 0.2s; }
+  .form-bouton:hover { background: #C2187A; color: #fff; } .form-bouton:focus-visible { outline: 3px solid #E83399; outline-offset: 3px; }
+  .form-bouton:disabled { opacity: 0.7; cursor: wait; }
+  .form-note { font-size: 0.88rem; line-height: 1.55; color: #6B3A55; } .form-note a { color: #A50F62; font-weight: 600; }
+  .form-retour { margin-top: 1.5rem; padding: 1.5rem; border-radius: 18px; background: var(--rose-pale); outline: 0; }
+  .form-retour .form-note { margin-top: 1rem; } .form-retour .contact-main-desc:last-child { margin-bottom: 0; }
+  .contact-side-card .bonus-tag { margin-bottom: 0.9rem; } .contact-side-card .contact-methods { margin-top: 0.25rem; }
+  @media (max-width: 560px) { .champ-duo { grid-template-columns: 1fr; } .contact-side-card { padding: 1.75rem 1.25rem; } .contact-side-card .contact-method { padding: 0.9rem; gap: 0.75rem; } .contact-method-text span { font-size: 0.9rem; } .champ select { padding-left: 0.9rem; padding-right: 2.4rem; background-position: right 0.8rem center; } }
+</style>
 </head>
 
 
@@ -1734,16 +1760,91 @@
     <div class="contact-grid">
 
       <div class="contact-main-card">
-        <div class="pack-choice" id="packChoice" hidden>
-          <span class="pack-choice-label">Ton choix :</span>
-          <strong class="pack-choice-name" id="packChoiceName"></strong>
-          <a href="elan-communication-packs.html#packs" class="pack-choice-change" id="packChoiceChange">changer</a>
-        </div>
-        <div class="bonus-tag">✦ Appel découverte offert</div>
-        <div class="contact-main-title">20 minutes, sans engagement.</div>
-        <p class="contact-main-desc">Le meilleur moyen de savoir si on est fait pour travailler ensemble. On regarde ton besoin, tes objectifs, et je te propose la formule la plus adaptée — pack, coaching, ou une prestation ponctuelle.</p>
+        <div class="contact-main-title">Dis-moi ce qu'il te faut.</div>
+        <p class="contact-main-desc">Une minute, quelques menus à dérouler, et je reviens vers toi sous 24h.</p>
 
-        <div class="contact-methods">
+        <form class="formulaire" id="formulaire" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <div class="champ">
+            <label for="f-besoin">De quoi as-tu besoin ? <i>*</i></label>
+            <select id="f-besoin" name="Besoin" required></select>
+            <p class="champ-erreur" hidden>Choisis un besoin dans la liste.</p>
+          </div>
+          <div class="champ" id="champFormule" hidden>
+            <label for="f-formule">Une formule en tête ?</label>
+            <select id="f-formule" name="Formule"></select>
+          </div>
+          <div class="champ">
+            <label for="f-quand">Tu voudrais démarrer quand ?</label>
+            <select id="f-quand" name="Démarrage">
+              <option value="">Choisis une réponse</option>
+              <option>Dès que possible</option>
+              <option>Dans le mois</option>
+              <option>Dans 1 à 3 mois</option>
+              <option>Plus tard, je me renseigne</option>
+            </select>
+          </div>
+          <div class="champ-duo">
+            <div class="champ">
+              <label for="f-nom">Prénom et nom <i>*</i></label>
+              <input type="text" id="f-nom" name="Nom" autocomplete="name" required>
+              <p class="champ-erreur" hidden>Indique ton prénom et ton nom.</p>
+            </div>
+            <div class="champ">
+              <label for="f-entreprise">Ton entreprise</label>
+              <input type="text" id="f-entreprise" name="Entreprise" autocomplete="organization" placeholder="Nom ou activité">
+            </div>
+          </div>
+          <div class="champ">
+            <label for="f-email">Ton e-mail <i>*</i></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
+            <p class="champ-erreur" hidden>Vérifie ton adresse e-mail.</p>
+          </div>
+          <div class="champ">
+            <label for="f-contact">Comment préfères-tu que je te réponde ?</label>
+            <select id="f-contact" name="Réponse souhaitée">
+              <option>Par e-mail</option>
+              <option>Par téléphone</option>
+              <option>En visio (20 min offertes)</option>
+            </select>
+          </div>
+          <div class="champ-duo" id="champTel" hidden>
+            <div class="champ">
+              <label for="f-tel">Ton téléphone <i>*</i></label>
+              <input type="tel" id="f-tel" name="Téléphone" autocomplete="tel" inputmode="tel">
+              <p class="champ-erreur" hidden>Indique ton numéro pour que je t'appelle.</p>
+            </div>
+            <div class="champ">
+              <label for="f-creneau">Le bon moment</label>
+              <select id="f-creneau" name="Créneau">
+                <option>Peu importe</option>
+                <option>Le matin</option>
+                <option>Entre midi et 14h</option>
+                <option>L'après-midi</option>
+                <option>En fin de journée</option>
+              </select>
+            </div>
+          </div>
+          <div class="champ">
+            <label for="f-message">Un mot sur ton projet</label>
+            <textarea id="f-message" name="Message" rows="4" placeholder="Ton activité, ton compte Instagram, ce qui te bloque…"></textarea>
+          </div>
+          <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="form-bouton" id="formBouton">Envoyer ma demande</button>
+          <p class="form-note">* À remplir. Tes informations servent uniquement à te répondre. <a href="mentions-legales.html">En savoir plus</a></p>
+        </form>
+
+        <div class="form-retour" id="formRetour" role="status" tabindex="-1" hidden></div>
+      </div>
+
+      <div>
+        <div class="contact-side-card">
+          <div class="bonus-tag">✦ Appel découverte offert</div>
+          <div class="contact-side-title">20 minutes, sans engagement.</div>
+          <p class="contact-side-text">On regarde ton besoin, tes objectifs, et je te propose la formule la plus adaptée : pack, coaching ou prestation ponctuelle.</p>
+        </div>
+        <div class="contact-side-card">
+          <div class="contact-side-title">Tu préfères m'écrire directement ?</div>
+          <div class="contact-methods">
           <a href="mailto:contact@chloefortune.com?subject=Prise de contact" class="contact-method" id="contactEmailLink">
             <div class="contact-method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></div>
             <div class="contact-method-text">
@@ -1773,9 +1874,7 @@
             </div>
           </a>
         </div>
-      </div>
-
-      <div>
+        </div>
         <div class="contact-side-card">
           <div class="contact-side-title">Zone d'intervention</div>
           <p class="contact-side-text">Basée au Mans, en Sarthe. Séances de coaching et tournages possibles en présentiel dans la région, ou en visio partout ailleurs en France.</p>
@@ -1900,25 +1999,134 @@
     mobileMenuPanel.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
   }
 
-  /* Choix fait sur la page CM : contact.html?pack=elan ou contact.html?formule=base */
+  /* FORMULAIRE DE CONTACT */
   (function () {
-    const choix = {
-      presence: { name: 'Pack Présence', ancre: '#packs' },
-      elan: { name: 'Pack Élan', ancre: '#packs' },
-      signature: { name: 'Pack Signature', ancre: '#packs' },
-      base: { name: 'La base', ancre: '#solo' },
-      'plan-du-mois': { name: 'Le plan du mois', ancre: '#solo' },
-      'identite-mini': { name: 'Mini identité visuelle', page: 'identite-visuelle.html', ancre: '#identite-offres' },
-      'identite-templates': { name: 'Identité + templates', page: 'identite-visuelle.html', ancre: '#identite-offres' },
-      'identite-complet': { name: 'Identité + kit complet', page: 'identite-visuelle.html', ancre: '#identite-offres' }
+    /* Clé Web3Forms : c'est elle qui envoie les messages sur contact@chloefortune.com. */
+    const CLE = '';
+    const ADRESSE = 'contact@chloefortune.com';
+
+    /* Les menus : pour changer une offre ou un prix, modifie simplement le texte ici. */
+    const NSP = 'Je ne sais pas encore';
+    const BESOINS = {
+      cm: ['Gérer mes réseaux', ['Pack Présence (dès 390 €/mois)', 'Pack Élan (dès 690 €/mois)', 'Pack Signature (dès 990 €/mois)']],
+      solo: ['Être guidé(e) et poster seul(e)', ['La base (390 €)', 'Le plan du mois (190 €/mois)', 'Création de 1 page (149 €)', 'Création de 2 pages (249 €)']],
+      identite: ['Une identité visuelle', ['Mini identité visuelle (180 €)', 'Identité + templates (320 €)', 'Identité + kit complet (450 €)']],
+      audit: ['Un audit de mon compte', ['Audit express (99 €)', 'Audit complet (290 €)']],
+      ponctuel: ['Un contenu ponctuel', ['Post simple (55 €)', 'Carrousel (95 €)', 'Reel (145 €)', 'Pack Coup de pouce, 3 contenus (260 €)']],
+      ugc: ['Une vidéo UGC', ['Tournage + montage (sur devis)', 'Montage seul (sur devis)']],
+      evenement: ['Couvrir un événement', ['Essentiel (170 €)', 'Immersion (320 €)', 'Signature (450 €)']],
+      coaching: ['Me former, en coaching', ['Découverte (235 €)', 'Autonomie (450 €)', 'Maîtrise (690 €)']],
+      print: ['Des supports imprimés', ['Carte de visite', 'Flyer ou dépliant', 'Affiche', 'Menu', 'Kakémono', 'Carte de vœux', 'Autre support']],
+      autre: ['Je ne sais pas encore, on en parle', []]
     };
+    /* Liens venant des autres pages : contact.html?pack=elan, ?formule=base, ?besoin=audit */
+    const LIENS = {
+      presence: ['cm', 0], elan: ['cm', 1], signature: ['cm', 2],
+      base: ['solo', 0], 'plan-du-mois': ['solo', 1],
+      'identite-mini': ['identite', 0], 'identite-templates': ['identite', 1], 'identite-complet': ['identite', 2]
+    };
+
+    const $ = id => document.getElementById(id);
+    const form = $('formulaire'), besoin = $('f-besoin'), formule = $('f-formule'), contact = $('f-contact'), tel = $('f-tel'), bouton = $('formBouton'), retour = $('formRetour');
+
+    besoin.add(new Option('Choisis une réponse', ''));
+    Object.keys(BESOINS).forEach(k => besoin.add(new Option(BESOINS[k][0], k)));
+
+    function majFormules() {
+      const liste = besoin.value ? BESOINS[besoin.value][1] : [];
+      formule.options.length = 0;
+      if (liste.length) [NSP].concat(liste).forEach(t => formule.add(new Option(t, t)));
+      $('champFormule').hidden = !liste.length;
+    }
+    function majTel() {
+      const oui = contact.value === 'Par téléphone';
+      $('champTel').hidden = !oui;
+      tel.required = oui;
+    }
+    besoin.addEventListener('change', majFormules);
+    contact.addEventListener('change', majTel);
+
     const params = new URLSearchParams(window.location.search);
-    const c = choix[(params.get('pack') || params.get('formule') || '').toLowerCase()];
-    if (!c) return;
-    document.getElementById('packChoiceName').textContent = c.name;
-    document.getElementById('packChoiceChange').href = (c.page || 'elan-communication-packs.html') + c.ancre;
-    document.getElementById('packChoice').hidden = false;
-    document.getElementById('contactEmailLink').href = 'mailto:contact@chloefortune.com?subject=' + encodeURIComponent(c.name);
+    const lien = LIENS[(params.get('pack') || params.get('formule') || '').toLowerCase()];
+    const direct = (params.get('besoin') || '').toLowerCase();
+    if (lien) { besoin.value = lien[0]; majFormules(); formule.selectedIndex = lien[1] + 1; }
+    else if (Object.prototype.hasOwnProperty.call(BESOINS, direct)) { besoin.value = direct; }
+    if (!lien) majFormules();
+    majTel();
+
+    function verifie(champ) {
+      const ok = champ.checkValidity() && (!champ.required || champ.value.trim() !== '');
+      const err = champ.parentNode.querySelector('.champ-erreur');
+      if (err) { err.hidden = ok; if (!err.id) err.id = champ.id + '-erreur'; }
+      if (ok) { champ.removeAttribute('aria-invalid'); champ.removeAttribute('aria-describedby'); }
+      else { champ.setAttribute('aria-invalid', 'true'); if (err) champ.setAttribute('aria-describedby', err.id); }
+      return ok;
+    }
+    const obligatoires = [besoin, $('f-nom'), $('f-email'), tel];
+    obligatoires.forEach(c => ['input', 'change'].forEach(ev => c.addEventListener(ev, () => { if (c.hasAttribute('aria-invalid')) verifie(c); })));
+
+    function donnees() {
+      const d = {};
+      d['Besoin'] = BESOINS[besoin.value][0];
+      if (!$('champFormule').hidden) d['Formule'] = formule.value;
+      if ($('f-quand').value) d['Démarrage'] = $('f-quand').value;
+      d['Nom'] = $('f-nom').value.trim();
+      if ($('f-entreprise').value.trim()) d['Entreprise'] = $('f-entreprise').value.trim();
+      d['email'] = $('f-email').value.trim();
+      d['Réponse souhaitée'] = contact.value;
+      if (!$('champTel').hidden) { d['Téléphone'] = tel.value.trim(); d['Créneau'] = $('f-creneau').value; }
+      if ($('f-message').value.trim()) d['Message'] = $('f-message').value.trim();
+      return d;
+    }
+    const sujet = d => d['Besoin'] + ' : ' + (d['Entreprise'] || d['Nom']);
+
+    function affiche(titre, texte, lienMail) {
+      retour.textContent = '';
+      const t = document.createElement('div'); t.className = 'contact-main-title'; t.textContent = titre;
+      const p = document.createElement('p'); p.className = 'contact-main-desc'; p.textContent = texte;
+      retour.append(t, p);
+      if (lienMail) {
+        const a = document.createElement('a'); a.className = 'form-bouton'; a.href = lienMail; a.textContent = 'Ouvrir mon e-mail';
+        const q = document.createElement('p'); q.className = 'form-note'; q.textContent = 'Rien ne s\'ouvre ? Écris-moi à ' + ADRESSE + ' ou appelle-moi au 06 66 14 34 37.';
+        retour.append(a, q);
+      }
+      retour.hidden = false;
+      retour.focus({ preventScroll: true });
+      retour.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function parMail(d) {
+      const corps = Object.keys(d).map(k => (k === 'email' ? 'E-mail' : k) + ' : ' + d[k]).join('\n');
+      return 'mailto:' + ADRESSE + '?subject=' + encodeURIComponent(sujet(d)) + '&body=' + encodeURIComponent('Bonjour Chloé,\n\n' + corps);
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const faux = obligatoires.filter(c => !verifie(c));
+      if (faux.length) { faux[0].focus(); return; }
+      const d = donnees();
+      if (!CLE) {
+        affiche('Ton message est prêt.', 'Il ne reste qu\'à l\'envoyer depuis ta messagerie : tout est déjà rempli.', parMail(d));
+        window.location.href = parMail(d);
+        return;
+      }
+      if (form.querySelector('.piege').checked) return;
+      bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
+      try {
+        const r = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.assign({ access_key: CLE, subject: sujet(d), from_name: 'Formulaire chloefortune.com', replyto: d['email'] }, d))
+        });
+        const j = await r.json();
+        if (!r.ok || !j.success) throw new Error('refus');
+        form.hidden = true;
+        form.parentNode.querySelectorAll(':scope > .contact-main-title, :scope > .contact-main-desc').forEach(x => x.hidden = true);
+        affiche('Merci, c\'est bien reçu !', 'Je te réponds sous 24h. D\'ici là, tu peux faire un tour dans mon portfolio ou sur mon Instagram, @cellequiposte.');
+      } catch (err) {
+        affiche('L\'envoi n\'a pas fonctionné.', 'Rien n\'est perdu : tu peux m\'envoyer la même demande depuis ta messagerie, tout est déjà rempli.', parMail(d));
+      }
+      bouton.disabled = false; bouton.textContent = 'Envoyer ma demande';
+    });
   })();
 </script>
 </body>
